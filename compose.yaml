@@ -1,0 +1,15 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_DB: returns
+      POSTGRES_USER: returns
+      POSTGRES_PASSWORD: returns
+    ports:
+      - "127.0.0.1:${RETURNS_DB_PORT:-55432}:5432"
+    volumes:
+      - returns-data:/var/lib/postgresql/data
+      - ./migrations/001_schema.sql:/docker-entrypoint-initdb.d/001_schema.sql:ro
+      - ./migrations/002_demo_data.sql:/docker-entrypoint-initdb.d/002_demo_data.sql:ro
+volumes:
+  returns-data:
